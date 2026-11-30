@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정보C 시험대비</title>
+<style>
+:root{--bg:#f7f7fb;--card:#fff;--tx:#1d1f2b;--mu:#667;--ac:#5b5bd6;--bd:#dcdce8;--cd:#14162a;--ct:#e8e8ff;--hl:#fff3b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15161d;--card:#1f2130;--tx:#ececf4;--mu:#9a9ab0;--ac:#8d8df5;--bd:#34364a;--cd:#0b0c14;--hl:#4a4320}}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:8px;z-index:5}
+nav a{white-space:nowrap;padding:6px 12px;border-radius:99px;background:var(--bg);color:var(--tx);text-decoration:none;font-size:13px;border:1px solid var(--bd)}
+nav a.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:auto;padding:14px}
+section{display:none}section.on{display:block}
+h2{margin:6px 0 10px}h3{margin:18px 0 6px;color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0}
+.key{background:var(--hl);padding:0 4px;border-radius:4px;font-weight:600}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--bd);padding:5px 8px;text-align:left}th{background:var(--bg)}
+pre,textarea{font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+pre.c{background:var(--cd);color:var(--ct);padding:10px 12px;border-radius:8px;overflow-x:auto;margin:8px 0 2px;position:relative}
+.run{display:inline-block;margin:0 0 8px;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid var(--ac);background:none;color:var(--ac);cursor:pointer}
+.ans{color:var(--mu);font-size:13px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:600}
+textarea{width:100%;background:var(--cd);color:var(--ct);border:1px solid var(--bd);border-radius:8px;padding:10px;min-height:170px;resize:vertical}
+#out{background:#000;color:#8f8;padding:10px;border-radius:8px;min-height:70px;white-space:pre-wrap;font:13px ui-monospace,monospace}
+#out.err{color:#ff8a8a}
+button.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer}
+input.f{width:90px;padding:2px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx)}
+.ok{background:#bdf0c8!important}.no{background:#ffc9c9!important}
+</style></head><body>
+<nav id="nav"></nav>
+<main>
+
+<section id="net" data-t="네트워크">
+<h2>1. 네트워크</h2>
+<div class="card"><b>네트워크</b>: 컴퓨팅 시스템 간에 자료·정보를 주고받고 데이터를 공유하기 위해 서로 연결된 <span class="key">통신망</span><br>LAN: 집, 사무실, 학교처럼 <b>가까운 지역</b>을 묶는 근거리 통신망</div>
+<h3>네트워크의 구성 (암기)</h3>
+<div class="tw"><table><tr><th>구성요소</th><th>정의</th><th>예시</th></tr>
+<tr><td>① 컴퓨팅 시스템</td><td>데이터를 생성하고 받아들이는 통신의 주체</td><td>컴퓨터, 스마트폰, 서버</td></tr>
+<tr><td>② <span class="key">전송 매체</span></td><td>컴퓨팅 시스템과 네트워크 장비를 유/무선으로 연결, 데이터가 움직이는 통로</td><td>유선: 광섬유, 케이블, UTP / 무선: 적외선, WiFi</td></tr>
+<tr><td>③ 네트워크 장비</td><td>송신부터 수신까지 성공적인 전송을 돕는 중계 장치</td><td>라우터, 공유기, <span class="key">게이트웨이</span></td></tr></table></div>
+
+<h2>2. IP 주소</h2>
+<div class="card"><span class="key">IP</span>(Internet Protocol) 주소: 컴퓨팅 시스템의 고유한 식별 번호<br>
+<b>IPv4</b>: 8비트씩 4개, 총 32비트 (1바이트=8비트), 0.0.0.0 ~ 255.255.255.255<br>IPv4 고갈 문제를 해결하려고 <b>IPv6</b>가 나옴<br>
+<b>도메인</b>: 사람이 기억하기 쉬운 문자 형태의 주소 체계</div>
+<div class="tw"><table><tr><th>기관</th><th>코드</th><th>국가</th><th>코드</th></tr>
+<tr><td>회사,기업</td><td>com, co</td><td>대한민국</td><td>kr</td></tr>
+<tr><td>정부기관</td><td>gov, go</td><td>튀르키예</td><td>tr</td></tr>
+<tr><td>비영리</td><td>org, or</td><td>호주</td><td>au</td></tr>
+<tr><td>대학,대학원</td><td>ac</td><td>영국</td><td>uk</td></tr></table></div>
+<p class="ans">PC IP 찾기: 윈도우 검색창 cmd → <b>ipconfig</b></p>
+
+<h2>3. 네트워크 환경 설정</h2>
+<div class="card">
+<b>서브넷 마스크</b>: IP에서 네트워크 영역과 <b>호스트</b> 영역을 구별. 네트워크 영역이 같으면 내부, 아니면 <b>외부</b> 네트워크.<br>
+CIDR: 1의 개수만 세어 /24처럼 표현. 192.168.1.10/24 → 앞 24비트가 네트워크 부분<br>
+<b>게이트웨이</b>: 외부 네트워크로 나갈 때 관문 역할 장비의 IP<br>
+<b>DNS</b>: 도메인 이름 → <b>IP 주소</b> 변환 서버 (전화번호부)<br>
+<b>DHCP</b>: 네트워크 기기에 IP를 자동 할당<br>
+<b>프록시</b>: 네트워크 중개자 서버, 보안·관리 차원에서 사용</div>
+<h3>계산 문제</h3>
+<details><summary>마스크 255.255.254.0 → 호스트 수?</summary>호스트 9비트 → 2⁹−2 = <b>510</b>개 (네트워크·브로드캐스트 주소 제외)</details>
+<details><summary>마스크 255.255.0.0, IP 10.56.8.99 → 내부 네트워크는?</summary><b>10.56</b>까지 동일</details>
+<details><summary>마스크 255.255.254.0, IP 10.56.8.99 → 범위?</summary>10.56.8.0 ~ 10.56.<b>9.255</b></details>
+<details><summary>172.16.5.200/26 → 마스크, 브로드캐스트?</summary>/26 = <b>255.255.255.192</b>, 블록 크기 64 → 192~255 블록 → 브로드캐스트 <b>172.16.5.255</b></details>
+
+<h2>4. 진법 변환</h2>
+<div class="card">자릿값: 128 64 32 16 8 4 2 1<br>
+10→2: 큰 자릿값부터 뺄 수 있으면 1, 없으면 0 (54 = 00110110)<br>2→10: 1인 자릿값을 더함<br>2→16: 4비트씩 끊어 한 자리 (10101100 = 1010|1100 = AC)</div>
+<div class="tw"><table><tr><th>10진</th><th>2진</th><th>16진</th></tr>
+<tr><td>255</td><td>11111111</td><td>FF</td></tr><tr><td>168</td><td>10101000</td><td>A8</td></tr><tr><td>55</td><td>00110111</td><td>37</td></tr><tr><td>10</td><td>00001010</td><td>0A</td></tr><tr><td>1000 1100</td><td></td><td>8C</td></tr></table></div>
+<p class="ans">16진수: 0~9, A=10 B=11 C=12 D=13 E=14 F=15. 0000=0 … 1001=9, 1010=A … 1111=F</p>
+<h3>연습 (2진 → 10진)</h3>
+<p>10101010 = <input class="f" data-a="170"> &nbsp; 10000001 = <input class="f" data-a="129"> &nbsp; 00000110 = <input class="f" data-a="6"> &nbsp; 01100000 = <input class="f" data-a="96"></p>
+</section>
+
+<section id="py1" data-t="자료형·변수">
+<h2>자료형 type()</h2>
+<div class="tw"><table><tr><th>종류</th><th>예시</th><th>연산</th></tr>
+<tr><td>정수 int</td><td>3, 500, -2</td><td>산술, 비교</td></tr><tr><td>실수 float</td><td>3.14, -22.5</td><td>산술, 비교</td></tr>
+<tr><td>문자열 str</td><td>'파이썬'</td><td>인덱싱, 슬라이싱, +, *</td></tr><tr><td>불 bool</td><td>True, False</td><td>and, or, not</td></tr></table></div>
+<pre class="c">print(type("hello world"), type(2025), type(3.14), type("3.14"), type(True))</pre>
+<h3>연산자</h3>
+<div class="card">산술: + − * <b>**</b>(제곱) / (나눗셈, 결과 float) <b>//</b>(몫) <b>%</b>(나머지)<br>
+7/2=3.5, 7//2=3, 7.0//2=3.0, 7%2=1<br>
+비교: &lt; &lt;= &gt; &gt;= <b>==</b>(같다) <b>!=</b>(다르다) (= 는 대입!)<br>
+문자열: 'hello'[0]='h', 'hello'[0:3]='hel', 'hello'[2:]='llo', '가'*5<br>
+논리: AND 모두 True일 때 True / OR 하나만 True여도 True / NOT 반대<br>
+우선순위: ** → * / // % → + − → 비교 → not → and → or → 대입</div>
+<pre class="c">print(7/2, 7//2, 7%2, 7**2, 7.0//2)
+print('hello'[0:3], 'hello'[2:], '가'*5)
+print(3>1 and 2>1, 3<1 or 2<1, not(3>1))</pre>
+<h3>형 변환</h3>
+<div class="card">int() 실수·문자열→정수 / float() 정수·문자열→실수 / str() →문자열<br>int(1.25)=1 (버림)</div>
+<pre class="c">a = int(1.25)
+b = float("0.1")
+c = str(119)
+print(a, b, c)
+print(type(a), type(b), type(c))
+age = "17"
+print(int(age) + 1)</pre>
+<h2>변수 ★</h2>
+<div class="card">변수: 데이터를 저장하기 위한 공간<br>
+① 한 변수에는 <b>하나</b>의 자료만 저장 (마지막 값만 남음)<br>② 처음 저장되는 값 = <span class="key">초깃값</span> (반드시 저장해야 함)<br>③ <b>이름</b>을 가지며 이름으로 다시 사용<br>④ 문자열은 따옴표 사용<br>⑤ 출력: print(변수명)</div>
+<div class="card"><b>변수 이름 규칙</b>: 한글·영문·숫자·밑줄만 / 첫 글자 숫자 불가 / 대소문자 구분 / 예약어(if, for, while, True) 불가 / 공백 불가 / _ 제외 특수문자 불가<br>
+가능: a, abc123, abc_def, _abc, helloWorld, 한글 · 불가: a$b, 123abc, abc def, -abc, True, if<br>
+주석: 한 줄 #, 여러 줄 ''' ''' </div>
+<pre class="c">a = 10
+a = 20
+print(a)
+a, b, c = 4, 5, 6
+v = a*b*c
+s = 2*a*b + 2*b*c + 2*c*a
+print("부피:", v)
+print("겉넓이:", s)</pre>
+<p class="ans">정답: 20 / 부피 120, 겉넓이 148</p>
+</section>
+
+<section id="io" data-t="출력·입력">
+<h2>출력 print()</h2>
+<div class="card">텍스트는 <b>따옴표</b>로 / print 끝에는 줄바꿈 \n이 자동 / <b>,</b> 는 공백 O, 다른 자료형 결합 가능 / <b>+</b> 는 공백 X, 다른 자료형 결합 불가<br>
+<b>sep</b>: 값 사이 문자(기본 공백) · <b>end</b>: 출력 끝 문자(기본 \n)<br>여러 줄: ''' ''' 또는 """ """</div>
+<pre class="c">print("정보 수업")
+print("정보\n수업")
+print("프리미어", "리그")
+print("프리미어" + "리그")
+print("2026", "10", "02", sep="-")
+print("로딩중", end="")
+print("."*10)</pre>
+<h3>f-string</h3>
+<pre class="c">name = "초코"
+age = 3
+print(f"우리 집 반려동물은 {name}이고 {age}살이에요.")
+print("100"+200)</pre>
+<p class="ans">마지막 줄은 TypeError (문자열+숫자 불가). print("100"+str(200))처럼 고친다.</p>
+<h2>입력 input()</h2>
+<div class="card">키보드로 입력받음, 실행되면 입력을 기다림, 자료형은 항상 <span class="key">문자형 str</span>. 숫자로 쓰려면 int(input())<br>input('안내문') 형태로 안내 메시지 가능</div>
+<pre class="c">a = input()
+b = input()
+print(a+b)      # 3,5 입력 → 35
+print(int(a)+int(b))   # 8
+n1 = int(a); n2 = int(b)
+print(f"{n1} + {n2} = {n1+n2}")</pre>
+<p class="ans">아래 실행기 stdin 칸에 한 줄씩 3, 5 를 넣어서 실행해 보세요.</p>
+<h2>연산자 연습문제 답</h2>
+<div class="card">코드1: 9.0 / 18.0 / 2.0 / 0.0 / 9 · 코드2: 1.0, 10 · 코드3: 14, 35, 42 · 코드4(swap): 20, 17 · 코드5: 28 · 코드6: 4 / 66 20 26 · 코드7: False True False True · 코드8: True True</div>
+</section>
+
+<section id="ctl" data-t="조건문">
+<h2>제어구조 3가지</h2>
+<div class="card"><b>순차</b>: 작성된 순서대로 / <b>선택</b>: 조건에 따라 다른 결과 (if, if-else, if-elif-else) / <b>반복</b>: 같은 작업이 여러 번 반복 (for, while)</div>
+<div class="card">if 조건: ... (조건이 참일 때만) / else: 조건 불만족 / elif 조건B: 여러 조건. <b>콜론 :</b> 과 <b>들여쓰기</b> 필수. elif는 위에서부터 차례로 검사하고 처음 참인 곳만 실행.</div>
+<pre class="c">height = int(input("키:"))
+if height >= 140:
+    print("롤러코스터 탑승 가능!")
+elif height >= 110:
+    print("바이킹은 탈 수 있어요")
+else:
+    print("회전목마를 타러 가요")</pre>
+<h3>문제 풀이</h3>
+<pre class="c">check = input("출석 or 결석?")
+if check == "출석":
+    print("O")
+else:
+    print("X")</pre>
+<pre class="c">x = int(input())
+if x >= 80:
+    print("A등급")
+elif x >= 60:
+    print("B등급")
+elif x >= 40:
+    print("C등급")
+else:
+    print("D등급")</pre>
+<p class="ans">주의: 두 번째 조건은 if가 아니라 <b>elif</b>. 입력 55 → C등급</p>
+<pre class="c">a = int(input())
+b = int(input())
+c = int(input())
+if a > b:
+    a, b = b, a
+if b > c:
+    b, c = c, b
+if a > b:
+    a, b = b, a
+print(a, b, c)</pre>
+<p class="ans">세 수 정렬: 비교·교환을 3번 (a,b → b,c → a,b)</p>
+</section>
+
+<section id="loop" data-t="반복문">
+<h2>반복문 for / while</h2>
+<div class="card"><b>반복문</b>: 어떤 것을 계속 되풀이. 컴퓨터의 빠른 속도로 같은 계산을 반복, 많은 양의 데이터도 빠르게 처리.<br>
+for a in data: → data 안의 값 하나씩 a에 넣어 반복<br>
+for a in range(시작, 종료): → 시작부터 <b>종료−1</b>까지. range(5)는 0~4, range(1,9)는 1~8</div>
+<pre class="c">for a in [1,2,3]:
+    print(a)
+for a in range(1, 9):
+    print(a, end=" ")</pre>
+<h3>for 예제 답</h3>
+<pre class="c">sum = 0
+for i in range(1, 51):
+    sum = sum + i
+print(sum)    # 1275
+
+result = 1
+num = int(input())
+for i in range(1, num+1):
+    result = result * i
+print(result)    # 4 입력 → 24
+
+for i in range(1, 10):
+    print('4 X', i, "=", 4*i)</pre>
+<p class="ans">1~50 합은 range(1, <b>51</b>), 팩토리얼은 result=<b>1</b>로 시작 (0이면 곱이 항상 0)</p>
+<h2>while 문</h2>
+<div class="card">while 조건: → 조건이 참인 동안 반복. 첫 줄 끝 <b>:</b> , 안쪽 <b>들여쓰기</b> 필수. 변수 <b>초기화</b>와 <b>i += 1</b> 증가를 빼먹으면 무한 반복!<br>end="x": print 후 줄바꿈 대신 x 출력</div>
+<pre class="c">i = 0
+while i < 5:
+    print("Hello")
+    i += 1
+
+n = int(input("단?"))
+i = 1
+while i < 10:
+    print(n, "*", i, "=", n*i)
+    i += 1</pre>
+<h3>break / continue</h3>
+<div class="card"><b>break</b>: 반복문을 즉시 끝냄 / <b>continue</b>: 이후 코드는 건너뛰고 다음 반복으로</div>
+<pre class="c">for i in range(1, 15):
+    if i % 3 == 0:
+        break
+    print(i, end=" ")
+print("끝")      # 1 2 끝
+
+for i in range(1, 15):
+    if i % 3 == 0:
+        continue
+    print(i, end=" ")
+print("끝")      # 1 2 4 5 7 8 10 11 13 14 끝</pre>
+<h3>숫자 맞추기 / random</h3>
+<pre class="c">import random
+a = random.randint(1, 20)
+while True:
+    num = int(input("1부터 20사이의 숫자를 맞춰보세요"))
+    if num > 20 or num < 1:
+        print("다시 입력하세요.")
+    else:
+        if num > a:
+            print("더 작은 수 입니다.")
+        elif num < a:
+            print("더 큰 수 입니다.")
+        else:
+            print("정답입니다")
+            break</pre>
+<div class="card">random.randint(a,b): a 이상 <b>b 이하</b> 정수 / random.randrange(a,b): a 이상 <b>b 미만</b> / random.choice(리스트): 1개 무작위 선택</div>
+<h3>369 게임(핵심)</h3>
+<pre class="c">for i in range(1, 31):
+    if '3' in str(i) or '6' in str(i) or '9' in str(i):
+        print("짝")
+    else:
+        print(i)</pre>
+<h3>도전: 홀짝 판별</h3>
+<pre class="c">for i in range(1, 31):
+    if i % 2 == 0:
+        print(i, "짝수")
+    else:
+        print(i, "홀수")</pre>
+</section>
+
+<section id="lst" data-t="리스트·중첩">
+<h2>리스트</h2>
+<div class="card"><span class="key">리스트</span>: 다수의 값을 순차적으로 저장하는 공간. 대괄호 [ ] 안에 콤마(,)로 구분. 순서 유지, 추가·삭제·변경 가능, 여러 자료형을 섞어도 됨.<br>
+<b>인덱스</b>: 위치 번호, <b>0</b>부터 시작. <b>음수</b> 인덱스는 뒤에서부터(−1이 마지막).<br>
+len(리스트) 개수 / append(요소) 맨 뒤에 추가 / 리스트[a:b] a부터 b−1까지 슬라이싱</div>
+<pre class="c">list1 = ["실드", "투시경", "물약"]
+print(list1[0], list1[-1])
+list1[1] = "바늘"
+print(list1)
+
+s = [90, 85, 77]
+print(len(s))
+s.append(60)
+print(s)
+print(s[0:2])</pre>
+<p class="ans">결과: 실드 물약 / ['실드', '바늘', '물약'] / 3 / [90, 85, 77, 60] / [90, 85]</p>
+<h3>리스트 + for 합계 (두 방법)</h3>
+<pre class="c">s = [90, 85, 77]
+total = 0
+for x in s:              # x = 값
+    total += x
+print(total)             # 252
+
+total = 0
+for i in range(len(s)):  # i = 자리 번호
+    total += s[i]
+print(total)</pre>
+<h2>중첩 제어구조</h2>
+<div class="card">제어구조 안에 또 다른 제어구조: for 안에 if / while 안에 if / for 안에 for<br>
+for 안에 for: 바깥이 1번 돌 때 안쪽은 <b>끝까지</b> 돈다. 안쪽 실행 횟수 = 바깥 횟수 <b>곱하기</b> 안쪽 횟수</div>
+<pre class="c">s = [90, 85, 77, 100, 68]
+cnt = 0
+for x in s:
+    if x >= 80:
+        cnt += 1
+print(cnt)       # 3 (80점 이상 개수)</pre>
+<pre class="c">total = 0
+n = int(input())
+while n != 0:
+    if n % 2 == 0:
+        total += n
+    n = int(input())
+print(total)     # 3 4 5 6 0 입력 → 10</pre>
+<pre class="c">for i in range(3):
+    for j in range(5):
+        print('*', end='')
+    print()
+for i in range(1, 3):
+    for j in range(1, 4):
+        print(i * j, end=' ')
+    print()
+a = [2, 4, 6]
+for i in range(3):
+    for j in range(i + 1):
+        print(a[j], end=' ')
+    print()</pre>
+<p class="ans">결과: ***** 3줄 / 1 2 3 · 2 4 6 / 2 · 2 4 · 2 4 6</p>
+<h3>연습문제 답</h3>
+<div class="card">문제1: a[<b>1</b>], a[<b>-1</b>] → 4 8, a.append(<b>6</b>) · 문제2: ★ 3×4 = <b>12</b>번 · 문제3: for x in <b>nums</b>: if x % 2 == <b>0</b>: · 문제4: 인덱스를 출력 → <b>0 2 3</b></div>
+<pre class="c">s = [90, 85, 77, 100, 68]
+avg = sum(s) / len(s)
+cnt = 0
+for x in s:
+    if x >= avg:
+        cnt += 1
+print(avg)
+print(cnt)</pre>
+</section>
+
+<section id="lab" data-t="▶ 실행기">
+<h2>파이썬 실행기</h2>
+<p class="ans">코드 블록 아래 ▶ 버튼을 누르면 여기로 코드가 들어옵니다. 직접 수정해서 실행해 보세요. (Skulpt 기반이라 일부 기능은 다를 수 있어요)</p>
+<textarea id="code" spellcheck="false">print("hello world")
+name = input("이름: ")
+print(f"{name}님, 안녕하세요?")</textarea>
+<p style="margin:6px 0 2px"><b>입력(stdin)</b> — input()이 호출될 때마다 한 줄씩 사용</p>
+<textarea id="stdin" style="min-height:60px" spellcheck="false">겐지</textarea>
+<p><button class="b" id="go">▶ 실행</button> <span id="st" class="ans"></span></p>
+<div id="out"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/skulpt/1.2.0/skulpt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/skulpt/1.2.0/skulpt-stdlib.js"></script>
+<script>
+const secs=[...document.querySelectorAll('section')],nav=document.getElementById('nav');
+function show(id){secs.forEach(s=>s.classList.toggle('on',s.id===id));[...nav.children].forEach(a=>a.classList.toggle('on',a.dataset.id===id));scrollTo(0,0);try{location.hash=id}catch(e){}}
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.t;a.dataset.id=s.id;a.onclick=e=>{e.preventDefault();show(s.id)};nav.appendChild(a)});
+show((location.hash||'').slice(1)&&document.getElementById(location.hash.slice(1))?location.hash.slice(1):'net');
+document.querySelectorAll('pre.c').forEach(p=>{const b=document.createElement('button');b.className='run';b.textContent='▶ 실행기로 보내기';b.onclick=()=>{document.getElementById('code').value=p.textContent;const m=p.textContent.match(/input\(/g);show('lab');document.getElementById('out').textContent=''};p.after(b)});
+document.querySelectorAll('input.f').forEach(i=>i.onchange=()=>{i.classList.remove('ok','no');i.classList.add(i.value.trim()===i.dataset.a?'ok':'no')});
+const out=document.getElementById('out');
+document.getElementById('go').onclick=()=>{
+  out.textContent='';out.className='';
+  if(typeof Sk==='undefined'){out.textContent='실행 엔진을 불러오지 못했어요. 인터넷 연결을 확인하세요.';out.className='err';return}
+  const lines=document.getElementById('stdin').value.split('\n');let k=0;
+  Sk.configure({output:t=>{out.textContent+=t},read:f=>{if(Sk.builtinFiles===undefined||Sk.builtinFiles.files[f]===undefined)throw "File not found: '"+f+"'";return Sk.builtinFiles.files[f]},
+    inputfun:p=>{const v=k<lines.length?lines[k++]:'';out.textContent+=p+v+'\n';return v},inputfunTakesPrompt:true,__future__:Sk.python3});
+  document.getElementById('st').textContent='실행 중…';
+  Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,document.getElementById('code').value,true))
+   .then(()=>{document.getElementById('st').textContent='완료'})
+   .catch(e=>{out.textContent+='\n'+e.toString();out.className='err';document.getElementById('st').textContent='오류'});
+};
+</script>
+</body></html>
